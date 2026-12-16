@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"   # also covers yarn
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    # Dependabot rebases its own PRs when main moves, so lockfile conflicts
+    # never need resolving by hand. If one does conflict, comment
+    # "@dependabot rebase" (or "@dependabot recreate") on the PR.
+    rebase-strategy: "auto"
+    groups:
+      # All minor and patch bumps land together in one PR (one lockfile change).
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      # Security fixes land together in one PR instead of one per package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    # Major bumps are not grouped: each arrives as its own PR to review.
